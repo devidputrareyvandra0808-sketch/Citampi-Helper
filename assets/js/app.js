@@ -198,18 +198,27 @@
         body += detailList('🗓️ Lokasi & jadwal', c.loc);
         if (!isOverlay) body += detailList('💬 Event & pacaran', c.ev);
 
-        var special = (c.s || []).map(function (x) { return chip(x); }).join('') +
-          (u.s || []).map(function (x) { return chip(x, true); }).join('');
-        var favorite = (c.f || []).map(function (x) { return chip(x); }).join('') +
-          (u.f || []).map(function (x) { return chip(x, true); }).join('');
-
-        body += '<div class="label">🎁 Special</div><div class="chips">' +
-          (special || '<span class="empty-note">belum ada data</span>') + '</div>';
-        body += '<div class="label">⭐ Favorit</div><div class="chips">' +
-          (favorite || '<span class="empty-note">belum ada data</span>') + '</div>';
-        if (!isOverlay && c.lk && c.lk.length) {
-          body += '<div class="label">👍 Disukai (+3)</div><div class="chips">' +
-            c.lk.map(function (x) { return chip(x); }).join('') + '</div>';
+        var sList = (c.s || []).concat(u.s || []);
+        var fList = (c.f || []).concat(u.f || []);
+        if (isOverlay) {
+          var sShow = sList.slice(0, 4);
+          var fShow = fList.slice(0, 4);
+          var specialHtml = sShow.map(function (x) { return chip(x, (u.s || []).indexOf(x) >= 0); }).join('');
+          if (sList.length > 4) specialHtml += '<span class="chip u" style="cursor:default;pointer-events:none">+' + (sList.length - 4) + '</span>';
+          var favoriteHtml = fShow.map(function (x) { return chip(x, (u.f || []).indexOf(x) >= 0); }).join('');
+          if (fList.length > 4) favoriteHtml += '<span class="chip u" style="cursor:default;pointer-events:none">+' + (fList.length - 4) + '</span>';
+          body += '<div class="label">🎁 Special</div><div class="chips">' + (specialHtml || '<span class="empty-note">belum ada data</span>') + '</div>';
+          body += '<div class="label">⭐ Favorit</div><div class="chips">' + (favoriteHtml || '<span class="empty-note">belum ada data</span>') + '</div>';
+        } else {
+          var special = (c.s || []).map(function (x) { return chip(x); }).join('') +
+            (u.s || []).map(function (x) { return chip(x, true); }).join('');
+          var favorite = (c.f || []).map(function (x) { return chip(x); }).join('') +
+            (u.f || []).map(function (x) { return chip(x, true); }).join('');
+          body += '<div class="label">🎁 Special</div><div class="chips">' + (special || '<span class="empty-note">belum ada data</span>') + '</div>';
+          body += '<div class="label">⭐ Favorit</div><div class="chips">' + (favorite || '<span class="empty-note">belum ada data</span>') + '</div>';
+          if (c.lk && c.lk.length) {
+            body += '<div class="label">👍 Disukai (+3)</div><div class="chips">' + c.lk.map(function (x) { return chip(x); }).join('') + '</div>';
+          }
         }
 
         var searchText = [c.n, c.t || '', (c.info || []).join(' '), (c.loc || []).join(' '),
