@@ -1,0 +1,330 @@
+/* Citampi Helper — gaya tampilan
+   Tema terang = "Siang di Citampi" (cream hangat), gelap = "Malam di Citampi".
+   Aksen utama oranye persis identitas versi sebelumnya (#e87524). */
+
+:root {
+  --accent: #e87524;
+  --accent-dark: #c85a12;
+  --accent-soft: #fdeeda;
+  --radius: 14px;
+  --cat-karakter: #d94f70;
+  --cat-crafting: #4a7dd9;
+  --cat-masakan: #e87524;
+  --cat-mancing: #1f9d8a;
+  --cat-toko: #5ba832;
+  --cat-info: #8b5fd6;
+}
+
+:root[data-theme="dark"] {
+  --bg: #171310;
+  --bg-grad: #241a12;
+  --card: #26201b;
+  --card-border: #3a2f26;
+  --text: #f3e9dc;
+  --muted: #b39b83;
+  --faint: #8d7760;
+  --chip-bg: #33291f;
+  --chip-text: #f3c79a;
+  --chip-border: #4a3a2a;
+  --input-bg: #2b231c;
+  --tab-bg: #2e2620;
+  --shadow: 0 6px 18px rgba(0, 0, 0, .35);
+  --sheet-bg: #2a231c;
+}
+
+:root[data-theme="light"] {
+  --bg: #fff6ea;
+  --bg-grad: #ffe9cf;
+  --card: #ffffff;
+  --card-border: #f0dcc2;
+  --text: #3a281a;
+  --muted: #8a6a4e;
+  --faint: #a98a6d;
+  --chip-bg: #fdf0dc;
+  --chip-text: #8a4a16;
+  --chip-border: #f3ddba;
+  --input-bg: #ffffff;
+  --tab-bg: #fdf0dc;
+  --shadow: 0 4px 14px rgba(160, 100, 40, .10);
+  --sheet-bg: #fffaf2;
+}
+
+:root[data-font="kecil"] { font-size: 14px; }
+:root[data-font="besar"] { font-size: 18px; }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0 0.75rem calc(2.5rem + env(safe-area-inset-bottom));
+  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--text);
+  background: linear-gradient(180deg, var(--bg-grad), var(--bg) 11rem) fixed, var(--bg);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- Header ---------- */
+.app-header {
+  position: sticky; top: 0; z-index: 30;
+  padding: 0.65rem 0 0.45rem;
+  background: linear-gradient(180deg, var(--bg-grad) 78%, transparent);
+}
+
+.brand-row {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+}
+
+.brand { display: flex; align-items: center; gap: .6rem; flex: 1 1 auto; min-width: 0; }
+.brand > div { min-width: 0; }
+.brand-mark { font-size: 1.9rem; line-height: 1; flex: 0 0 auto; }
+.brand h1 { font-size: 1.25rem; margin: 0; letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-sub { margin: 0; font-size: .72rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+@media (max-width: 26rem) {
+  .brand-mark { font-size: 1.45rem; }
+  .brand h1 { font-size: 1.1rem; }
+  .tool-btn { min-width: 2.35rem; height: 2.5rem; padding: 0 .35rem; font-size: .82rem; }
+}
+
+.tools { display: flex; gap: .35rem; flex-shrink: 0; }
+.tool-btn {
+  min-width: 2.6rem; height: 2.6rem; padding: 0 .5rem;
+  border: 1px solid var(--card-border); border-radius: 999px;
+  background: var(--card); color: var(--text);
+  font-size: .9rem; font-family: inherit; cursor: pointer;
+  box-shadow: var(--shadow);
+}
+.tool-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tool-btn:active { transform: scale(.96); }
+
+/* ---------- Pencarian ---------- */
+.search-wrap { position: relative; margin-top: .6rem; }
+.search {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; min-height: 3rem;
+  padding: .8rem 2.9rem .8rem .95rem;
+  border: 1px solid var(--card-border); border-radius: 999px;
+  background: var(--input-bg); color: var(--text);
+  font-size: 1rem; font-family: inherit; outline: none;
+  box-shadow: var(--shadow);
+  touch-action: manipulation;
+}
+.search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
+.search-clear {
+  position: absolute; right: .35rem; top: 50%; transform: translateY(-50%);
+  width: 2.5rem; height: 2.5rem; border: 0; border-radius: 50%;
+  background: transparent; color: var(--muted); font-size: 1.05rem;
+  display: none; cursor: pointer;
+}
+
+.recent-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .35rem;
+  margin-top: .5rem; font-size: .8rem; color: var(--muted);
+}
+.recent-row .recent-label { font-weight: 600; }
+.recent-chip {
+  border: 1px dashed var(--chip-border); background: transparent; color: var(--chip-text);
+  padding: .3rem .6rem; border-radius: 999px; font-size: .78rem; font-family: inherit; cursor: pointer;
+}
+
+/* ---------- Tab & sub ---------- */
+.row {
+  display: flex; gap: .4rem; overflow-x: auto;
+  margin-top: .55rem; padding-bottom: .25rem;
+  scrollbar-width: none;
+}
+.row::-webkit-scrollbar { display: none; }
+.row button {
+  flex: 0 0 auto; white-space: nowrap;
+  border: 1px solid var(--card-border); border-radius: 999px;
+  padding: .55rem .9rem; min-height: 2.6rem;
+  background: var(--tab-bg); color: var(--muted);
+  font-size: .9rem; font-family: inherit; font-weight: 600;
+  cursor: pointer; touch-action: manipulation;
+}
+.row button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.row.subs button { padding: .4rem .75rem; min-height: 2.2rem; font-size: .8rem; font-weight: 500; }
+.row.subs:empty { display: none; }
+
+/* ---------- Area utama ---------- */
+.app-main { max-width: 46rem; margin: 0 auto; }
+
+.count-row {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  margin: .35rem 0 .15rem;
+}
+.count { font-size: .78rem; color: var(--faint); margin: 0; }
+.fav-toggle {
+  border: 1px solid var(--card-border); background: var(--card); color: var(--muted);
+  border-radius: 999px; padding: .35rem .7rem; font-size: .78rem; font-family: inherit; cursor: pointer;
+  min-height: 2.2rem;
+}
+.fav-toggle[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-dark); border-color: var(--accent); font-weight: 700; }
+
+.legend { font-size: .72rem; color: var(--faint); margin: .15rem 0 .4rem; }
+.legend:empty { display: none; }
+
+/* ---------- Kartu ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-left: 4px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: .8rem .85rem;
+  margin: .55rem 0;
+  box-shadow: var(--shadow);
+}
+.card.cat-Karakter { border-left-color: var(--cat-karakter); }
+.card.cat-Crafting { border-left-color: var(--cat-crafting); }
+.card.cat-Masakan { border-left-color: var(--cat-masakan); }
+.card.cat-Mancing { border-left-color: var(--cat-mancing); }
+.card.cat-Toko { border-left-color: var(--cat-toko); }
+.card.cat-Info { border-left-color: var(--cat-info); }
+
+.card-head { display: flex; align-items: flex-start; gap: .6rem; }
+.avatar {
+  flex: 0 0 auto; width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 800; font-size: .95rem; letter-spacing: .02em;
+}
+.card-titlewrap { flex: 1 1 auto; min-width: 0; }
+.name { font-weight: 800; font-size: 1.02rem; overflow-wrap: anywhere; }
+.meta { font-size: .8rem; color: var(--accent-dark); margin-top: .1rem; }
+:root[data-theme="dark"] .meta { color: #f0b98a; }
+
+.fav-btn {
+  flex: 0 0 auto; width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  border: 1px solid var(--card-border); background: transparent;
+  color: var(--faint); font-size: 1.05rem; cursor: pointer; line-height: 1;
+}
+.fav-btn.on { color: var(--accent); border-color: var(--accent); }
+
+.card.flash { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.label { font-size: .8rem; font-weight: 800; margin: .75rem 0 .35rem; color: var(--text); }
+.label:first-child { margin-top: .4rem; }
+.info-line { font-size: .86rem; color: var(--muted); margin: .3rem 0; line-height: 1.5; }
+.empty-note { font-size: .82rem; color: var(--faint); font-style: italic; margin: .3rem 0; }
+
+.badges { display: flex; flex-wrap: wrap; gap: .35rem; margin: .45rem 0; }
+.badge {
+  font-size: .72rem; font-weight: 700;
+  background: var(--accent-soft); color: var(--accent-dark);
+  padding: .22rem .55rem; border-radius: 999px;
+}
+.badge.love { background: #fde3ea; color: #b12a4b; }
+:root[data-theme="dark"] .badge.love { background: #4a2432; color: #ffb3c6; }
+.badge.baru { background: #e0eaff; color: #2b4fa3; }
+:root[data-theme="dark"] .badge.baru { background: #26355c; color: #aec6ff; }
+
+.today-line {
+  font-size: .82rem; font-weight: 700; color: var(--cat-mancing);
+  margin: .35rem 0;
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+.chip {
+  border: 1px solid var(--chip-border); background: var(--chip-bg); color: var(--chip-text);
+  padding: .42rem .62rem; min-height: 2.2rem;
+  font-size: .82rem; font-family: inherit; border-radius: 10px;
+  cursor: pointer; touch-action: manipulation;
+}
+.chip:active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.chip.u { border-style: dashed; opacity: .85; }
+
+details {
+  margin: .55rem 0; background: var(--chip-bg);
+  border: 1px solid var(--chip-border); border-radius: 10px;
+}
+summary {
+  padding: .6rem .7rem; font-size: .85rem; font-weight: 700;
+  cursor: pointer; list-style: none; touch-action: manipulation;
+  min-height: 2.6rem; display: flex; align-items: center;
+}
+summary::-webkit-details-marker { display: none; }
+details ul { margin: 0; padding: 0 .8rem .7rem 1.9rem; font-size: .83rem; color: var(--text); line-height: 1.55; }
+
+.list-lines { margin: .25rem 0; padding-left: 1.25rem; font-size: .87rem; line-height: 1.55; }
+.fr {
+  display: flex; gap: .5rem; align-items: center; justify-content: space-between;
+  padding: .45rem 0; border-top: 1px solid var(--card-border); font-size: .83rem;
+}
+.fr .chip { flex: 0 0 auto; }
+.fr span { color: var(--muted); text-align: right; }
+
+.empty {
+  text-align: center; color: var(--muted);
+  padding: 2.2rem 1rem; font-size: .92rem; line-height: 1.6;
+}
+.empty .empty-title { font-size: 2rem; display: block; margin-bottom: .4rem; }
+
+.app-foot {
+  margin-top: 1.6rem; padding-top: .8rem;
+  border-top: 1px solid var(--card-border);
+  font-size: .72rem; color: var(--faint); text-align: center; line-height: 1.6;
+}
+
+/* ---------- Mode ringkas (dipakai juga untuk overlay Android) ---------- */
+body.compact .card { padding: .55rem .65rem; margin: .4rem 0; }
+body.compact .label { margin: .5rem 0 .25rem; }
+body.compact .chip { padding: .3rem .5rem; min-height: 2rem; font-size: .78rem; }
+body.compact .info-line { margin: .2rem 0; }
+
+body.overlay-mode .brand-sub { display: none; }
+body.overlay-mode .brand-mark { font-size: 1.4rem; }
+body.overlay-mode .brand h1 { font-size: 1.05rem; }
+body.overlay-mode .app-header { padding-top: .4rem; }
+body.overlay-mode .card { margin: .4rem 0; }
+
+/* ---------- Sheet detail item ---------- */
+.overlay {
+  position: fixed; inset: 0; z-index: 40;
+  background: rgba(0, 0, 0, .55);
+  display: none; align-items: flex-end;
+}
+.overlay.show { display: flex; }
+.sheet {
+  background: var(--sheet-bg); color: var(--text);
+  width: 100%; max-height: 82%; overflow-y: auto;
+  border-radius: 18px 18px 0 0;
+  padding: .6rem 1rem calc(1.2rem + env(safe-area-inset-bottom));
+  overscroll-behavior: contain;
+}
+.sheet::before {
+  content: ""; display: block;
+  width: 2.6rem; height: .3rem; border-radius: 999px;
+  background: var(--card-border); margin: .15rem auto .7rem;
+}
+.sheet-head { display: flex; align-items: flex-start; gap: .5rem; }
+.sheet-head h2 { flex: 1; font-size: 1.2rem; margin: .1rem 0 .4rem; overflow-wrap: anywhere; }
+.sheet-btn {
+  flex: 0 0 auto; min-height: 2.5rem; padding: .45rem .8rem;
+  border: 1px solid var(--card-border); border-radius: 999px;
+  background: var(--card); color: var(--text); font-family: inherit; font-size: .85rem; cursor: pointer;
+}
+.sheet-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+.sheet p { font-size: .9rem; line-height: 1.55; color: var(--muted); margin: .45rem 0; }
+.sheet .src-line { color: var(--text); }
+.sheet .warn-line {
+  color: var(--accent-dark); background: var(--accent-soft);
+  border: 1px dashed var(--accent); border-radius: 10px; padding: .55rem .7rem;
+}
+:root[data-theme="dark"] .sheet .warn-line { color: #f0c9a0; }
+.used-chip {
+  border: 1px solid var(--chip-border); background: var(--card); color: var(--text);
+  padding: .4rem .6rem; min-height: 2.2rem; border-radius: 10px;
+  font-size: .82rem; font-family: inherit; cursor: pointer;
+}
+.used-chip.char { border-style: dashed; }
+
+@media (min-width: 42rem) {
+  .sheet { max-height: 85%; border-radius: 18px; margin: 0 auto 1rem; max-width: 34rem; }
+  .overlay { align-items: flex-end; }
+}
