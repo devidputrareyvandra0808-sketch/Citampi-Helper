@@ -457,7 +457,7 @@ body.overlay-mode .tool-btn { min-width: 2.35rem; height: 2.35rem; padding: 0 .3
 body.overlay-mode .search-wrap { margin-top: .4rem; }
 body.overlay-mode .search { min-height: 2.65rem; padding: .55rem 2.6rem .55rem .75rem; font-size: .92rem; }
 body.overlay-mode .search-clear { width: 2.2rem; height: 2.2rem; }
-body.overlay-mode .recent-row { margin-top: .35rem; font-size: .72rem; gap: .25rem; }
+body.overlay-mode .recent-row { display: none !important; }
 body.overlay-mode .recent-chip { padding: .22rem .5rem; font-size: .72rem; }
 body.overlay-mode .row { margin-top: .4rem; gap: .3rem; padding-bottom: .15rem; overflow-x: auto; flex-wrap: nowrap; }
 body.overlay-mode .row button { padding: .4rem .65rem; min-height: 2.2rem; font-size: .78rem; flex: 0 0 auto; }

@@ -193,19 +193,8 @@
         if (isOverlay) {
           var sList = (c.s || []).concat((u && u.s) || []);
           var fList = (c.f || []).concat((u && u.f) || []);
-          if (!isDetail) {
-            function joinList(arr, max) {
-              if (!arr.length) return '<span class="empty-note">—</span>';
-              var show = arr.slice(0, max).map(function (x) { return esc(x); }).join(', ');
-              if (arr.length > max) show += ' <span class="empty-note">+' + (arr.length - max) + '</span>';
-              return show;
-            }
-            body += '<p class="info-line"><b>🎁</b> ' + joinList(sList, 3) + '</p>';
-            body += '<p class="info-line"><b>⭐</b> ' + joinList(fList, 3) + '</p>';
-          } else {
-            body += '<div class="label">🎁 Special</div><div class="chips">' + (sList.length ? sList.map(function (x) { return chip(x); }).join('') : '<span class="empty-note">belum ada data</span>') + '</div>';
-            body += '<div class="label">⭐ Favorit</div><div class="chips">' + (fList.length ? fList.map(function (x) { return chip(x); }).join('') : '<span class="empty-note">belum ada data</span>') + '</div>';
-          }
+          body += '<div class="label">🎁 Special</div><div class="chips">' + (sList.length ? sList.map(function (x) { return chip(x); }).join('') : '<span class="empty-note">belum ada data</span>') + '</div>';
+          body += '<div class="label">⭐ Favorit</div><div class="chips">' + (fList.length ? fList.map(function (x) { return chip(x); }).join('') : '<span class="empty-note">belum ada data</span>') + '</div>';
         } else {
           var infoList = c.info || [];
           infoList.forEach(function (line) { body += '<p class="info-line">• ' + esc(line) + '</p>'; });
