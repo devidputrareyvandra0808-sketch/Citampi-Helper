@@ -187,29 +187,24 @@
         var today = todayLocation(c);
         var body = '';
         if (badges) body += '<div class="badges">' + badges + '</div>';
-        if (today) body += '<p class="today-line">📍 Hari ini — ' + esc(today) + '</p>';
+        if (today) body += '<p class="today-line">📍 ' + esc(today) + '</p>';
         var isOverlay = document.body.classList.contains('overlay-mode');
-        var infoList = c.info || [];
-        if (isOverlay && infoList.length > 2) infoList = infoList.slice(0, 2);
-        infoList.forEach(function (line) { body += '<p class="info-line">• ' + esc(line) + '</p>'; });
-        if (isOverlay && (c.info || []).length > 2) {
-          body += '<p class="empty-note">+ ' + ((c.info || []).length - 2) + ' info lainnya (buka detail via cari).</p>';
-        }
-        body += detailList('🗓️ Lokasi & jadwal', c.loc);
-        if (!isOverlay) body += detailList('💬 Event & pacaran', c.ev);
-
-        var sList = (c.s || []).concat(u.s || []);
-        var fList = (c.f || []).concat(u.f || []);
         if (isOverlay) {
-          var sShow = sList.slice(0, 4);
-          var fShow = fList.slice(0, 4);
-          var specialHtml = sShow.map(function (x) { return chip(x, (u.s || []).indexOf(x) >= 0); }).join('');
-          if (sList.length > 4) specialHtml += '<span class="chip u" style="cursor:default;pointer-events:none">+' + (sList.length - 4) + '</span>';
-          var favoriteHtml = fShow.map(function (x) { return chip(x, (u.f || []).indexOf(x) >= 0); }).join('');
-          if (fList.length > 4) favoriteHtml += '<span class="chip u" style="cursor:default;pointer-events:none">+' + (fList.length - 4) + '</span>';
-          body += '<div class="label">🎁 Special</div><div class="chips">' + (specialHtml || '<span class="empty-note">belum ada data</span>') + '</div>';
-          body += '<div class="label">⭐ Favorit</div><div class="chips">' + (favoriteHtml || '<span class="empty-note">belum ada data</span>') + '</div>';
+          var sList = (c.s || []).concat((u && u.s) || []);
+          var fList = (c.f || []).concat((u && u.f) || []);
+          function joinList(arr, max) {
+            if (!arr.length) return '<span class="empty-note">—</span>';
+            var show = arr.slice(0, max).map(function (x) { return esc(x); }).join(', ');
+            if (arr.length > max) show += ' <span class="empty-note">+' + (arr.length - max) + '</span>';
+            return show;
+          }
+          body += '<p class="info-line"><b>🎁</b> ' + joinList(sList, 3) + '</p>';
+          body += '<p class="info-line"><b>⭐</b> ' + joinList(fList, 3) + '</p>';
         } else {
+          var infoList = c.info || [];
+          infoList.forEach(function (line) { body += '<p class="info-line">• ' + esc(line) + '</p>'; });
+          body += detailList('🗓️ Lokasi & jadwal', c.loc);
+          body += detailList('💬 Event & pacaran', c.ev);
           var special = (c.s || []).map(function (x) { return chip(x); }).join('') +
             (u.s || []).map(function (x) { return chip(x, true); }).join('');
           var favorite = (c.f || []).map(function (x) { return chip(x); }).join('') +
@@ -248,7 +243,7 @@
       push('cara mancing pancing jaring spot energi luck tatang soleh',
         card('Cara mancing', '', '<ul class="list-lines">' +
           (isOverlay
-            ? '<li>Pancing (2 hati) dari Pak Tatang, jaring dari Chief Soleh.</li><li>1x = 5 energi. Spot: A1–A6.</li>'
+            ? '<li>Pancing 2 hati (Pak Tatang), jaring dari Chief Soleh. 1x = 5 energi.</li>'
             : '<li>Pancing dari Pak Tatang di 2 hati, jaring dibeli dari Chief Soleh</li>' +
               '<li>1 kali mancing = 5 energi, ketuk ikon spot di tiap area</li>' +
               '<li>Hasil tergantung luck dan jam; spot: Sungai A1, Selokan A2, Lubang A3, Kolam A4, Danau A6</li>') +
@@ -257,13 +252,12 @@
       var w = SUBS.Mancing[state.sub];
       FISH.forEach(function (a) {
         var rows = a.rows.filter(function (r) { return state.sub === 0 || r[1].indexOf(w) >= 0 || r[1] === 'Kapan saja'; });
-        if (isOverlay && rows.length > 6) rows = rows.slice(0, 6);
+        if (isOverlay && rows.length > 4) rows = rows.slice(0, 4);
         var body = rows.map(function (r) {
-          return '<div class="fr">' + chip(r[0]) + '<span>' + esc(r[1]) + ' · luck ' + esc(r[2]) + '</span></div>';
+          return '<div class="fr">' + chip(r[0]) + '<span>' + esc(r[1]) + ' · ' + esc(r[2]) + '</span></div>';
         }).join('');
-        if (isOverlay && a.rows.filter(function (r) { return state.sub === 0 || r[1].indexOf(w) >= 0 || r[1] === 'Kapan saja'; }).length > 6) {
-          body += '<p class="empty-note">+lebih banyak di tampilan normal</p>';
-        }
+        var total = a.rows.filter(function (r) { return state.sub === 0 || r[1].indexOf(w) >= 0 || r[1] === 'Kapan saja'; }).length;
+        if (isOverlay && total > 4) body += '<p class="empty-note">+' + (total - 4) + ' lagi</p>';
         push(a.a + ' ' + a.tr + ' ' + a.rows.map(function (r) { return r[0]; }).join(' '),
           card(a.a, '🎣 ' + a.tr, body || '<p class="empty-note">Tidak ada ikan untuk waktu ini.</p>',
             { cat: 'Mancing', favKey: 'Mancing:' + a.a }), 'Mancing:' + a.a);

@@ -476,7 +476,7 @@ body.overlay-mode .badges { gap: .25rem; margin: .3rem 0; }
 body.overlay-mode .badge { font-size: .66rem; padding: .16rem .45rem; }
 body.overlay-mode .today-line { font-size: .76rem; margin: .25rem 0; line-height: 1.35; }
 body.overlay-mode .label { font-size: .74rem; margin: .5rem 0 .2rem; letter-spacing: .01em; }
-body.overlay-mode .info-line { font-size: .8rem; line-height: 1.4; margin: .18rem 0; overflow-wrap: anywhere; }
+body.overlay-mode .info-line { font-size: .78rem; line-height: 1.35; margin: .12rem 0; overflow-wrap: anywhere; word-break: break-word; }
 body.overlay-mode .empty-note { font-size: .76rem; }
 body.overlay-mode .chips { gap: .28rem; }
 body.overlay-mode .chip { padding: .28rem .48rem; min-height: 1.85rem; font-size: .74rem; border-radius: 8px; line-height: 1.25; }
