@@ -72,6 +72,38 @@
   <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Detail item"></div>
 </div>
 
+<button type="button" class="fly-fab" id="flyBtn" aria-haspopup="dialog"
+        aria-label="Mode Terbang: tampilkan di atas aplikasi lain" title="Mode Terbang — tampil di atas aplikasi lain">🛸 Terbang</button>
+
+<div class="overlay" id="flyModal">
+  <div class="sheet fly-sheet" role="dialog" aria-modal="true" aria-label="Mode Terbang">
+    <div class="sheet-head">
+      <h2>🛸 Mode Terbang</h2>
+      <button type="button" class="sheet-btn primary" id="flyClose">Tutup</button>
+    </div>
+    <p>Mode ini membuat Helper tetap terlihat <b>di atas game Citampi</b> saat kamu bermain,
+       jadi resep dan jadwal bisa dicek tanpa keluar game.</p>
+    <div class="fly-actions">
+      <button type="button" class="sheet-btn primary" id="flyBrowserBtn">📱 Aktifkan di browser ini</button>
+      <button type="button" class="sheet-btn" id="flyCopyBtn">🔗 Salin link mode ringkas</button>
+    </div>
+    <p class="fly-status" id="flyStatus" aria-live="polite"></p>
+    <h3 class="fly-h">Mengambangkan di HP Android (dari browser)</h3>
+    <ol class="fly-steps">
+      <li>Salin link mode ringkas di atas, lalu buka link itu di Chrome HP kamu.</li>
+      <li>Di Chrome: menu <b>⋮ → Tambahkan ke Layar utama</b>, supaya Helper cepat dibuka.</li>
+      <li>Tekan <b>Aktifkan di browser ini</b> — layar akan tetap menyala dan tampilannya jadi ringkas.</li>
+      <li>Buka Citampi Stories, lalu buka <b>Recent Apps</b> dan cari Citampi Helper.</li>
+      <li>Ketuk ikon Helper → pilih <b>pop-up / jendela mengambang</b>
+          (Samsung: “Buka di tampilan pop-up”, Xiaomi: “Jendela mengambang” — nama menunya bisa beda tiap merek).</li>
+      <li>Seret jendelanya ke pojok layar game. Selesai — Helper sekarang melayang di atas Citampi. 🎉</li>
+    </ol>
+    <p class="fly-note">Catatan: halaman web tidak diizinkan Android untuk melayang sendiri di atas aplikasi lain.
+       Jendela mengambang di atas memakai fitur bawaan HP kamu. Versi APK dengan bubble melayang asli
+       sedang disiapkan dari folder <code>android/</code> di repo ini.</p>
+  </div>
+</div>
+
 <script src="assets/data/meta.js"></script>
 <script src="assets/data/chars.js"></script>
 <script src="assets/data/recipes.js"></script>

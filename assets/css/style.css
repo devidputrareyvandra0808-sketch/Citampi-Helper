@@ -496,3 +496,45 @@ body.overlay-mode .card { margin: .4rem 0; }
   .sheet { max-height: 85%; border-radius: 18px; margin: 0 auto 1rem; max-width: 34rem; }
   .overlay { align-items: flex-end; }
 }
+
+/* ---------- Tombol Mode Terbang (mengambang di halaman) ---------- */
+.fly-fab {
+  position: fixed;
+  right: .9rem;
+  bottom: calc(.9rem + env(safe-area-inset-bottom));
+  z-index: 35;
+  min-height: 3rem;
+  padding: .6rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: .92rem; font-weight: 800; font-family: inherit;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .28);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.fly-fab:active { transform: scale(.95); }
+/* Di dalam panel overlay asli (APK), tombol ini tidak diperlukan lagi */
+body.overlay-mode .fly-fab { display: none; }
+
+/* Tampilan saat mode terbang browser aktif: lebih ringkas, header minimal */
+body.flying-browser .brand-sub { display: none; }
+body.flying-browser .app-header { padding-top: .35rem; }
+body.flying-browser .brand h1 { font-size: 1.05rem; }
+body.flying-browser .search { min-height: 2.6rem; }
+
+/* ---------- Sheet Mode Terbang ---------- */
+.fly-sheet h2 { margin-bottom: .2rem; }
+.fly-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .7rem 0 .2rem; }
+.fly-actions .sheet-btn { flex: 1 1 12rem; }
+.fly-status { min-height: 1.4rem; font-weight: 600; }
+.fly-h { font-size: .95rem; margin: 1rem 0 .4rem; }
+.fly-steps { margin: .3rem 0; padding-left: 1.35rem; font-size: .88rem; line-height: 1.6; color: var(--muted); }
+.fly-steps b { color: var(--text); }
+.fly-note {
+  font-size: .8rem; line-height: 1.55;
+  background: var(--accent-soft); color: var(--meta);
+  border: 1px dashed var(--accent); border-radius: 10px; padding: .6rem .75rem;
+}
+.fly-note code { font-size: .78rem; }

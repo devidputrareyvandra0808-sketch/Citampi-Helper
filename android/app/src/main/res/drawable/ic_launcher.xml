@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ikon sederhana: jeruk oranye dengan daun. Boleh diganti kapan saja. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#C96F2E"
+        android:pathData="M0,0h108v108h-108z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,30a26,26 0,1 0,0.1,0 M54,38a18,18 0,1 1,-0.1,0" />
+    <path
+        android:fillColor="#7BA23F"
+        android:pathData="M58,18c8,-6 16,-4 20,0 -3,7 -10,11 -18,8z" />
+</vector>

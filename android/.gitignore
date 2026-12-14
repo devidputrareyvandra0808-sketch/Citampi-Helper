@@ -1,0 +1,6 @@
+.gradle/
+build/
+app/build/
+local.properties
+# File web disalin otomatis oleh task syncWebAssets saat build — jangan diedit manual.
+app/src/main/assets/web/

@@ -476,7 +476,9 @@
   });
 
   document.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Escape' && $('m').classList.contains('show')) closeSheet();
+    if (ev.key !== 'Escape') return;
+    if ($('m').classList.contains('show')) closeSheet();
+    if ($('flyModal').classList.contains('show')) $('flyModal').classList.remove('show');
   });
 
   $('tabs').addEventListener('click', function (ev) {
@@ -543,6 +545,98 @@
     this.setAttribute('aria-pressed', String(on));
     lsSet('ch_compact', on ? '1' : '0');
   });
+
+  /* ---------- Mode Terbang ----------
+     Di browser: halaman web tidak boleh melayang di atas aplikasi lain,
+     jadi kami aktifkan mode ringkas + kunci layar menyala dan pandu pengguna
+     memakai jendela mengambang bawaan Android.
+     Di dalam APK (WebView): window.CitampiNative.showOverlay() menampilkan
+     bubble/panel mengambang asli lewat izin SYSTEM_ALERT_WINDOW. */
+  var wakeLockSentinel = null;
+  function nativeFlyBridge() {
+    try {
+      return (window.CitampiNative && typeof window.CitampiNative.showOverlay === 'function')
+        ? window.CitampiNative : null;
+    } catch (e) { return null; }
+  }
+  function setFlyStatus(t) { $('flyStatus').textContent = t || ''; }
+  function syncFlyBrowserBtn() {
+    var on = document.body.classList.contains('flying-browser');
+    $('flyBrowserBtn').textContent = on ? '⏹ Matikan mode browser' : '📱 Aktifkan di browser ini';
+  }
+  $('flyBtn').addEventListener('click', function () {
+    var bridge = nativeFlyBridge();
+    if (bridge) {
+      try { bridge.showOverlay(); } catch (e) { /* bridge gagal: tetap di halaman */ }
+      return;
+    }
+    syncFlyBrowserBtn();
+    $('flyModal').classList.add('show');
+  });
+  function closeFlyModal() { $('flyModal').classList.remove('show'); }
+  $('flyClose').addEventListener('click', closeFlyModal);
+  $('flyModal').addEventListener('click', function (ev) { if (ev.target === this) closeFlyModal(); });
+
+  async function copyFlyLink() {
+    var url = window.location.href.split('?')[0].split('#')[0] + '?overlay=1';
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(url);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = url;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      setFlyStatus('🔗 Link mode ringkas tersalin. Buka link itu di Chrome HP, lalu aktifkan mode terbangnya.');
+    } catch (e) {
+      setFlyStatus('Salin manual link ini: ' + url);
+    }
+  }
+  $('flyCopyBtn').addEventListener('click', copyFlyLink);
+
+  async function toggleFlyingBrowser() {
+    if (document.body.classList.contains('flying-browser')) {
+      document.body.classList.remove('flying-browser');
+      try { if (wakeLockSentinel) await wakeLockSentinel.release(); } catch (e) { /* sudah lepas */ }
+      wakeLockSentinel = null;
+      try { if (document.fullscreenElement) await document.exitFullscreen(); } catch (e) { /* abaikan */ }
+      syncFlyBrowserBtn();
+      setFlyStatus('Mode terbang browser dimatikan.');
+      return;
+    }
+    document.body.classList.add('flying-browser');
+    try {
+      var rootEl = document.documentElement;
+      if (rootEl.requestFullscreen) {
+        var p = rootEl.requestFullscreen();
+        if (p && p.catch) p.catch(function () { /* fullscreen ditolak: mode tetap jalan */ });
+      }
+    } catch (e) { /* abaikan */ }
+    var woke = false;
+    try {
+      if (navigator.wakeLock) {
+        wakeLockSentinel = await navigator.wakeLock.request('screen');
+        woke = true;
+        if (wakeLockSentinel.addEventListener) {
+          wakeLockSentinel.addEventListener('release', function () {
+            if (document.body.classList.contains('flying-browser')) {
+              setFlyStatus('Layar tidak lagi ditahan menyala secara otomatis (mode tetap aktif).');
+            }
+          });
+        }
+      }
+    } catch (e) { /* wake lock tidak tersedia */ }
+    syncFlyBrowserBtn();
+    setFlyStatus(woke
+      ? '🛸 Mode terbang browser aktif: layar tetap menyala & tampilan ringkas. Sekarang buka Citampi, lalu tampilkan Helper sebagai jendela mengambang dari Recent Apps.'
+      : '🛸 Mode terbang browser aktif: tampilan ringkas. Browser ini tidak mendukung kunci “layar tetap menyala”, tapi jendela mengambang dari Recent Apps tetap bisa dipakai.');
+  }
+  $('flyBrowserBtn').addEventListener('click', toggleFlyingBrowser);
 
   /* ---------- Mode overlay (dari Android / split-screen) ---------- */
   try {
