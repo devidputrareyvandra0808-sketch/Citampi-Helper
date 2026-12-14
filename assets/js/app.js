@@ -120,8 +120,13 @@
     opts = opts || {};
     var head = '';
     if (opts.avatar) {
+      var avatarInner = esc(initials(title));
+      if (opts.img) {
+        avatarInner += '<img class="avatar-img' + (opts.imgPixel ? ' pixel' : '') + '" src="' + esc(opts.img) +
+          '" alt="" loading="lazy" onerror="this.remove()">';
+      }
       head += '<div class="avatar" style="background:' + avatarColor(title) + '" aria-hidden="true">' +
-        esc(initials(title)) + '</div>';
+        avatarInner + '</div>';
     }
     head += '<div class="card-titlewrap"><div class="name">' + esc(title) + '</div>' +
       (meta ? '<div class="meta">' + esc(meta) + '</div>' : '') + '</div>';
@@ -197,7 +202,7 @@
 
         var searchText = [c.n, c.t || '', (c.info || []).join(' '), (c.loc || []).join(' '),
           (c.ev || []).join(' '), (c.s || []).join(' '), (c.f || []).join(' '), (c.lk || []).join(' ')].join(' ');
-        push(searchText, card(c.n, '', body, { cat: 'Karakter', avatar: true, favKey: 'Karakter:' + c.n }), 'Karakter:' + c.n);
+        push(searchText, card(c.n, '', body, { cat: 'Karakter', avatar: true, img: c.img, imgPixel: c.imgPixel, favKey: 'Karakter:' + c.n }), 'Karakter:' + c.n);
       });
     }
 
@@ -511,16 +516,15 @@
   });
 
   /* ---------- Pengaturan tampilan ---------- */
-  function syncThemeBtn() {
-    var dark = document.documentElement.dataset.theme !== 'light';
-    $('themeBtn').textContent = dark ? '☀️' : '🌙';
-    $('themeBtn').title = dark ? 'Mode terang' : 'Mode gelap';
+  var THEMES = ['terang', 'malam', 'sakura', 'samudra', 'hutan', 'larut'];
+  function syncThemeSelect() {
+    var cur = document.documentElement.dataset.theme || 'terang';
+    if (THEMES.indexOf(cur) < 0) cur = 'terang';
+    $('themeSelect').value = cur;
   }
-  $('themeBtn').addEventListener('click', function () {
-    var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-    document.documentElement.dataset.theme = next;
-    lsSet('ch_theme', next);
-    syncThemeBtn();
+  $('themeSelect').addEventListener('change', function () {
+    document.documentElement.dataset.theme = this.value;
+    lsSet('ch_theme', this.value);
   });
 
   var FONT_CYCLE = ['', 'kecil', 'besar'];
@@ -554,9 +558,10 @@
   var versionLine = 'Data game v' + (META.gameVersion || '?') + ' · Helper v' + (META.helperVersion || '?');
   $('dataVersion').textContent = versionLine;
   $('appFoot').innerHTML = esc(versionLine) +
-    '<br>Panduan tidak resmi oleh penggemar. Item dengan tanda ? belum terkonfirmasi — cek langsung di game ya.';
+    '<br>Panduan tidak resmi oleh penggemar. Item dengan tanda ? belum terkonfirmasi — cek langsung di game ya.' +
+    '<br>Foto karakter © Ikan Asin Production (aset resmi untuk penggemar).';
 
-  syncThemeBtn();
+  syncThemeSelect();
   bar();
   render();
 })();

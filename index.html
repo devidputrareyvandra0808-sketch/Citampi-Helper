@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" data-theme="dark">
+<html lang="id" data-theme="terang">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -10,8 +10,11 @@
 <script>
   try {
     var t = localStorage.getItem('ch_theme');
-    if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
-    else if (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) document.documentElement.dataset.theme = 'light';
+    if (t === 'dark') t = 'malam';            /* nama tema lama */
+    if (t === 'light') t = 'terang';          /* nama tema lama */
+    var valid = ['terang', 'malam', 'sakura', 'samudra', 'hutan', 'larut'];
+    if (valid.indexOf(t) >= 0) document.documentElement.dataset.theme = t;
+    else if (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'malam';
     var f = localStorage.getItem('ch_font');
     if (f) document.documentElement.dataset.font = f;
   } catch (e) {}
@@ -29,7 +32,14 @@
       </div>
     </div>
     <div class="tools" role="group" aria-label="Pengaturan tampilan">
-      <button type="button" class="tool-btn" id="themeBtn" aria-label="Ganti tema terang/gelap" title="Tema terang/gelap">☀️</button>
+      <select class="tool-select" id="themeSelect" aria-label="Pilih tema warna" title="Tema warna">
+        <option value="terang">☀️ Terang</option>
+        <option value="malam">🌙 Malam</option>
+        <option value="sakura">🌸 Sakura</option>
+        <option value="samudra">🌊 Samudra</option>
+        <option value="hutan">🌿 Hutan</option>
+        <option value="larut">🌌 Larut</option>
+      </select>
       <button type="button" class="tool-btn" id="fontBtn" aria-label="Ubah ukuran huruf" title="Ukuran huruf">Aa</button>
       <button type="button" class="tool-btn" id="compactBtn" aria-label="Mode ringkas" title="Mode ringkas" aria-pressed="false">☰</button>
     </div>

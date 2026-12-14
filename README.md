@@ -19,7 +19,10 @@ stok toko, sampai tips quest — semua dalam satu pencarian yang cepat di HP.
   - dipakai untuk resep apa, dan hadiah untuk karakter siapa
 - **Karakter** — badge *Bisa dinikahi* / *Baru*, lokasi hari ini berdasarkan hari di HP kamu,
   jadwal mingguan, event per hati, hadiah special/favorit/disukai
-- **Tampilan nyaman** — mode terang/gelap, ukuran huruf, mode ringkas
+- **Foto karakter** — ikon karakter resmi di setiap kartu (Rin & Nayra masih inisial
+  karena aset resminya belum tersedia)
+- **6 tema warna** — Terang, Malam, Sakura, Samudra, Hutan, Larut (pemilih tema di header,
+  tersimpan otomatis), plus ukuran huruf dan mode ringkas
 - **Mode overlay** — tambahkan `?overlay=1` di URL untuk tampilan ringkas khusus
   jendela mengambang/split-screen saat bermain
 
@@ -50,6 +53,7 @@ assets/
     items.js                Sumber mendapatkan item (~299 item)
     shops.js                Toko (4)
     info.js                 Artikel tips/info (27)
+  img/chars/                Foto/ikon karakter (\u00a9 Ikan Asin Production)
 ```
 
 Setiap file data diawali komentar penjelasan field-nya.

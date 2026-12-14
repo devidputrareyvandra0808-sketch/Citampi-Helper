@@ -1,52 +1,203 @@
 /* Citampi Helper — gaya tampilan
-   Tema terang = "Siang di Citampi" (cream hangat), gelap = "Malam di Citampi".
-   Aksen utama oranye persis identitas versi sebelumnya (#e87524). */
+   Enam tema warna lembut yang bisa dipilih pengguna (disimpan otomatis):
+   terang, malam, sakura, samudra, hutan, larut.
+   Setiap tema mendefinisikan seluruh variabel di bawah, jadi komponen
+   tidak perlu tahu tema mana yang sedang aktif. */
 
 :root {
-  --accent: #e87524;
-  --accent-dark: #c85a12;
-  --accent-soft: #fdeeda;
-  --radius: 14px;
-  --cat-karakter: #d94f70;
-  --cat-crafting: #4a7dd9;
-  --cat-masakan: #e87524;
-  --cat-mancing: #1f9d8a;
-  --cat-toko: #5ba832;
-  --cat-info: #8b5fd6;
+  --radius: 16px;
 }
 
-:root[data-theme="dark"] {
-  --bg: #171310;
-  --bg-grad: #241a12;
-  --card: #26201b;
-  --card-border: #3a2f26;
-  --text: #f3e9dc;
-  --muted: #b39b83;
-  --faint: #8d7760;
-  --chip-bg: #33291f;
-  --chip-text: #f3c79a;
-  --chip-border: #4a3a2a;
-  --input-bg: #2b231c;
-  --tab-bg: #2e2620;
-  --shadow: 0 6px 18px rgba(0, 0, 0, .35);
-  --sheet-bg: #2a231c;
-}
-
-:root[data-theme="light"] {
-  --bg: #fff6ea;
-  --bg-grad: #ffe9cf;
+/* ☀️ Terang — krem hangat yang tenang */
+:root[data-theme="terang"] {
+  --bg: #faf6ef;
+  --bg-grad: #f1e5d3;
   --card: #ffffff;
-  --card-border: #f0dcc2;
-  --text: #3a281a;
-  --muted: #8a6a4e;
-  --faint: #a98a6d;
-  --chip-bg: #fdf0dc;
-  --chip-text: #8a4a16;
-  --chip-border: #f3ddba;
+  --card-border: #e9ddcb;
+  --text: #38302a;
+  --muted: #7e6c59;
+  --faint: #ab9580;
+  --chip-bg: #f7f0e3;
+  --chip-text: #6e4c2f;
+  --chip-border: #e8dac0;
   --input-bg: #ffffff;
-  --tab-bg: #fdf0dc;
-  --shadow: 0 4px 14px rgba(160, 100, 40, .10);
+  --tab-bg: #f7f0e3;
   --sheet-bg: #fffaf2;
+  --shadow: 0 3px 12px rgba(120, 90, 50, .08);
+  --accent: #c96f2e;
+  --accent-dark: #a8561e;
+  --accent-soft: #fbeedd;
+  --meta: #b06024;
+  --badge-love-bg: #fde8ee;
+  --badge-love-text: #a83a5b;
+  --badge-baru-bg: #e3ebfa;
+  --badge-baru-text: #35589e;
+  --cat-karakter: #c7506b;
+  --cat-crafting: #5b7fb8;
+  --cat-masakan: #c96f2e;
+  --cat-mancing: #2e8b78;
+  --cat-toko: #6b9a4a;
+  --cat-info: #7e63b8;
+}
+
+/* 🌙 Malam — arang keunguan yang lembut di mata */
+:root[data-theme="malam"] {
+  --bg: #1c1a20;
+  --bg-grad: #2a2430;
+  --card: #29242f;
+  --card-border: #403949;
+  --text: #ede8e2;
+  --muted: #b8aa9d;
+  --faint: #8f8378;
+  --chip-bg: #352e3d;
+  --chip-text: #f0cc9d;
+  --chip-border: #4d4459;
+  --input-bg: #29242f;
+  --tab-bg: #352e3d;
+  --sheet-bg: #2e2936;
+  --shadow: 0 6px 18px rgba(0, 0, 0, .35);
+  --accent: #df9a52;
+  --accent-dark: #f0b97e;
+  --accent-soft: #403122;
+  --meta: #ecb57e;
+  --badge-love-bg: #4a2436;
+  --badge-love-text: #ffb7cd;
+  --badge-baru-bg: #2b3a5e;
+  --badge-baru-text: #b9cfff;
+  --cat-karakter: #e07a95;
+  --cat-crafting: #84a8dd;
+  --cat-masakan: #df9a52;
+  --cat-mancing: #4fbfa8;
+  --cat-toko: #93c46d;
+  --cat-info: #ab90e0;
+}
+
+/* 🌸 Sakura — pink pastel yang ceria */
+:root[data-theme="sakura"] {
+  --bg: #fff7f9;
+  --bg-grad: #ffe2ec;
+  --card: #ffffff;
+  --card-border: #f4d4df;
+  --text: #45303a;
+  --muted: #97727f;
+  --faint: #bb9daa;
+  --chip-bg: #fdeef3;
+  --chip-text: #9c3a5c;
+  --chip-border: #f6ccda;
+  --input-bg: #ffffff;
+  --tab-bg: #fdeef3;
+  --sheet-bg: #fffafc;
+  --shadow: 0 3px 12px rgba(180, 80, 115, .10);
+  --accent: #d1557d;
+  --accent-dark: #ac3b61;
+  --accent-soft: #fde3ec;
+  --meta: #b13a63;
+  --badge-love-bg: #fde0ea;
+  --badge-love-text: #a83a5b;
+  --badge-baru-bg: #e3ebfa;
+  --badge-baru-text: #35589e;
+  --cat-karakter: #d1557d;
+  --cat-crafting: #6c8fc4;
+  --cat-masakan: #d9825f;
+  --cat-mancing: #3d9b8a;
+  --cat-toko: #7ca95c;
+  --cat-info: #9670cc;
+}
+
+/* 🌊 Samudra — biru kehijauan yang sejuk */
+:root[data-theme="samudra"] {
+  --bg: #f0f7f7;
+  --bg-grad: #d5ecec;
+  --card: #ffffff;
+  --card-border: #c6dedb;
+  --text: #223c40;
+  --muted: #5e7f7f;
+  --faint: #90aaa6;
+  --chip-bg: #e2f0ee;
+  --chip-text: #1d6468;
+  --chip-border: #bddbd7;
+  --input-bg: #ffffff;
+  --tab-bg: #e2f0ee;
+  --sheet-bg: #f7fcfb;
+  --shadow: 0 3px 12px rgba(40, 110, 115, .10);
+  --accent: #1e7f86;
+  --accent-dark: #155f66;
+  --accent-soft: #ddf0ee;
+  --meta: #176b73;
+  --badge-love-bg: #fde8ee;
+  --badge-love-text: #a83a5b;
+  --badge-baru-bg: #e3ebfa;
+  --badge-baru-text: #35589e;
+  --cat-karakter: #c7506b;
+  --cat-crafting: #4f83bd;
+  --cat-masakan: #cd7a4a;
+  --cat-mancing: #1e9683;
+  --cat-toko: #649b47;
+  --cat-info: #7563b8;
+}
+
+/* 🌿 Hutan — hijau daun yang segar */
+:root[data-theme="hutan"] {
+  --bg: #f4f8ee;
+  --bg-grad: #e1edd3;
+  --card: #ffffff;
+  --card-border: #d1e1bf;
+  --text: #2e3b26;
+  --muted: #6e7f5e;
+  --faint: #9cae8b;
+  --chip-bg: #edf3e1;
+  --chip-text: #49652f;
+  --chip-border: #d6e4c3;
+  --input-bg: #ffffff;
+  --tab-bg: #edf3e1;
+  --sheet-bg: #f9fcf4;
+  --shadow: 0 3px 12px rgba(90, 120, 60, .10);
+  --accent: #66913f;
+  --accent-dark: #4e742c;
+  --accent-soft: #eaf2dc;
+  --meta: #557e33;
+  --badge-love-bg: #fde8ee;
+  --badge-love-text: #a83a5b;
+  --badge-baru-bg: #e3ebfa;
+  --badge-baru-text: #35589e;
+  --cat-karakter: #c7506b;
+  --cat-crafting: #5b84b8;
+  --cat-masakan: #c47a3e;
+  --cat-mancing: #2e8b78;
+  --cat-toko: #63983f;
+  --cat-info: #7e63b8;
+}
+
+/* 🌌 Larut — biru malam yang dalam */
+:root[data-theme="larut"] {
+  --bg: #131926;
+  --bg-grad: #1e2a44;
+  --card: #1f2839;
+  --card-border: #34425e;
+  --text: #e6edf7;
+  --muted: #aabdd6;
+  --faint: #7f93b1;
+  --chip-bg: #283650;
+  --chip-text: #bbd2f2;
+  --chip-border: #3d5178;
+  --input-bg: #1f2839;
+  --tab-bg: #283650;
+  --sheet-bg: #232f47;
+  --shadow: 0 6px 18px rgba(0, 0, 0, .40);
+  --accent: #6ea8e8;
+  --accent-dark: #a9c8f5;
+  --accent-soft: #26365a;
+  --meta: #a9c8f5;
+  --badge-love-bg: #43304a;
+  --badge-love-text: #f3b8d8;
+  --badge-baru-bg: #274069;
+  --badge-baru-text: #aecbff;
+  --cat-karakter: #e07a95;
+  --cat-crafting: #84a8dd;
+  --cat-masakan: #e09a6d;
+  --cat-mancing: #4fbfa8;
+  --cat-toko: #93c46d;
+  --cat-info: #ab90e0;
 }
 
 :root[data-font="kecil"] { font-size: 14px; }
@@ -103,6 +254,17 @@ body {
 }
 .tool-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 .tool-btn:active { transform: scale(.96); }
+.tool-select {
+  height: 2.6rem; max-width: 8.2rem;
+  border: 1px solid var(--card-border); border-radius: 999px;
+  background: var(--card); color: var(--text);
+  font-size: .82rem; font-family: inherit; font-weight: 600;
+  padding: 0 .4rem 0 .7rem; cursor: pointer;
+  box-shadow: var(--shadow);
+}
+@media (max-width: 26rem) {
+  .tool-select { height: 2.5rem; max-width: 6.9rem; font-size: .78rem; }
+}
 
 /* ---------- Pencarian ---------- */
 .search-wrap { position: relative; margin-top: .6rem; }
@@ -190,14 +352,23 @@ body {
 
 .card-head { display: flex; align-items: flex-start; gap: .6rem; }
 .avatar {
-  flex: 0 0 auto; width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  flex: 0 0 auto; width: 3.1rem; height: 3.1rem; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  color: #fff; font-weight: 800; font-size: .95rem; letter-spacing: .02em;
+  color: #fff; font-weight: 800; font-size: 1rem; letter-spacing: .02em;
+  position: relative; overflow: hidden;
+  border: 2px solid var(--card-border);
+  background: var(--accent);
 }
+.avatar-img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center 28%;
+}
+.avatar-img.pixel { image-rendering: pixelated; object-position: center top; }
+body.compact .avatar { width: 2.7rem; height: 2.7rem; }
 .card-titlewrap { flex: 1 1 auto; min-width: 0; }
 .name { font-weight: 800; font-size: 1.02rem; overflow-wrap: anywhere; }
-.meta { font-size: .8rem; color: var(--accent-dark); margin-top: .1rem; }
-:root[data-theme="dark"] .meta { color: #f0b98a; }
+.meta { font-size: .8rem; color: var(--meta); margin-top: .1rem; }
 
 .fav-btn {
   flex: 0 0 auto; width: 2.4rem; height: 2.4rem; border-radius: 50%;
@@ -219,10 +390,8 @@ body {
   background: var(--accent-soft); color: var(--accent-dark);
   padding: .22rem .55rem; border-radius: 999px;
 }
-.badge.love { background: #fde3ea; color: #b12a4b; }
-:root[data-theme="dark"] .badge.love { background: #4a2432; color: #ffb3c6; }
-.badge.baru { background: #e0eaff; color: #2b4fa3; }
-:root[data-theme="dark"] .badge.baru { background: #26355c; color: #aec6ff; }
+.badge.love { background: var(--badge-love-bg); color: var(--badge-love-text); }
+.badge.baru { background: var(--badge-baru-bg); color: var(--badge-baru-text); }
 
 .today-line {
   font-size: .82rem; font-weight: 700; color: var(--cat-mancing);
@@ -313,10 +482,9 @@ body.overlay-mode .card { margin: .4rem 0; }
 .sheet p { font-size: .9rem; line-height: 1.55; color: var(--muted); margin: .45rem 0; }
 .sheet .src-line { color: var(--text); }
 .sheet .warn-line {
-  color: var(--accent-dark); background: var(--accent-soft);
+  color: var(--meta); background: var(--accent-soft);
   border: 1px dashed var(--accent); border-radius: 10px; padding: .55rem .7rem;
 }
-:root[data-theme="dark"] .sheet .warn-line { color: #f0c9a0; }
 .used-chip {
   border: 1px solid var(--chip-border); background: var(--card); color: var(--text);
   padding: .4rem .6rem; min-height: 2.2rem; border-radius: 10px;
