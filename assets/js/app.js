@@ -189,17 +189,23 @@
         if (badges) body += '<div class="badges">' + badges + '</div>';
         if (today) body += '<p class="today-line">📍 ' + esc(today) + '</p>';
         var isOverlay = document.body.classList.contains('overlay-mode');
+        var isDetail = document.body.classList.contains('overlay-detail');
         if (isOverlay) {
           var sList = (c.s || []).concat((u && u.s) || []);
           var fList = (c.f || []).concat((u && u.f) || []);
-          function joinList(arr, max) {
-            if (!arr.length) return '<span class="empty-note">—</span>';
-            var show = arr.slice(0, max).map(function (x) { return esc(x); }).join(', ');
-            if (arr.length > max) show += ' <span class="empty-note">+' + (arr.length - max) + '</span>';
-            return show;
+          if (!isDetail) {
+            function joinList(arr, max) {
+              if (!arr.length) return '<span class="empty-note">—</span>';
+              var show = arr.slice(0, max).map(function (x) { return esc(x); }).join(', ');
+              if (arr.length > max) show += ' <span class="empty-note">+' + (arr.length - max) + '</span>';
+              return show;
+            }
+            body += '<p class="info-line"><b>🎁</b> ' + joinList(sList, 3) + '</p>';
+            body += '<p class="info-line"><b>⭐</b> ' + joinList(fList, 3) + '</p>';
+          } else {
+            body += '<div class="label">🎁 Special</div><div class="chips">' + (sList.length ? sList.map(function (x) { return chip(x); }).join('') : '<span class="empty-note">belum ada data</span>') + '</div>';
+            body += '<div class="label">⭐ Favorit</div><div class="chips">' + (fList.length ? fList.map(function (x) { return chip(x); }).join('') : '<span class="empty-note">belum ada data</span>') + '</div>';
           }
-          body += '<p class="info-line"><b>🎁</b> ' + joinList(sList, 3) + '</p>';
-          body += '<p class="info-line"><b>⭐</b> ' + joinList(fList, 3) + '</p>';
         } else {
           var infoList = c.info || [];
           infoList.forEach(function (line) { body += '<p class="info-line">• ' + esc(line) + '</p>'; });
@@ -318,6 +324,7 @@
   }
   function renderRecents() {
     var row = $('recentRow');
+    if (document.body.classList.contains('overlay-mode')) { row.hidden = true; row.innerHTML = ''; return; }
     var query = $('q').value.trim();
     if (query) { row.hidden = true; row.innerHTML = ''; return; }
     var recents = getRecents();
@@ -594,6 +601,20 @@
     this.title = 'Ukuran huruf: ' + (next || 'normal');
   });
 
+  function syncOverlayDetailBtn() {
+    var btn = $('overlayDetailBtn');
+    if (!btn) return;
+    var on = document.body.classList.contains('overlay-detail');
+    btn.setAttribute('aria-pressed', String(on));
+    btn.textContent = on ? '▦' : '▤';
+    btn.title = on ? 'Tampilan: Lengkap (ketuk untuk Rapih)' : 'Tampilan: Rapih (ketuk untuk Lengkap)';
+  }
+  $('overlayDetailBtn').addEventListener('click', function () {
+    var on = document.body.classList.toggle('overlay-detail');
+    lsSet('ch_overlay_detail', on ? '1' : '0');
+    syncOverlayDetailBtn();
+    render();
+  });
   $('compactBtn').addEventListener('click', function () {
     var on = document.body.classList.toggle('compact');
     this.setAttribute('aria-pressed', String(on));
@@ -701,6 +722,10 @@
     document.body.classList.add('compact');
     $('compactBtn').setAttribute('aria-pressed', 'true');
   }
+  if (document.body.classList.contains('overlay-mode') && lsGet('ch_overlay_detail', '0') === '1') {
+    document.body.classList.add('overlay-detail');
+  }
+  syncOverlayDetailBtn();
 
   /* ---------- Versi & footer ---------- */
   var versionLine = 'Data game v' + (META.gameVersion || '?') + ' · Helper v' + (META.helperVersion || '?');

@@ -459,10 +459,10 @@ body.overlay-mode .search { min-height: 2.65rem; padding: .55rem 2.6rem .55rem .
 body.overlay-mode .search-clear { width: 2.2rem; height: 2.2rem; }
 body.overlay-mode .recent-row { margin-top: .35rem; font-size: .72rem; gap: .25rem; }
 body.overlay-mode .recent-chip { padding: .22rem .5rem; font-size: .72rem; }
-body.overlay-mode .row { margin-top: .4rem; gap: .3rem; padding-bottom: .15rem; }
-body.overlay-mode .row button { padding: .4rem .65rem; min-height: 2.2rem; font-size: .78rem; }
+body.overlay-mode .row { margin-top: .4rem; gap: .3rem; padding-bottom: .15rem; overflow-x: auto; flex-wrap: nowrap; }
+body.overlay-mode .row button { padding: .4rem .65rem; min-height: 2.2rem; font-size: .78rem; flex: 0 0 auto; }
 body.overlay-mode .row.subs button { padding: .32rem .55rem; min-height: 2rem; font-size: .72rem; }
-body.overlay-mode .count-row { margin: .2rem 0 .1rem; }
+body.overlay-mode .count-row { margin: .2rem 0 .1rem; flex-wrap: wrap; }
 body.overlay-mode .count { font-size: .72rem; }
 body.overlay-mode .fav-toggle { min-height: 2rem; padding: .25rem .55rem; font-size: .72rem; }
 body.overlay-mode .legend { font-size: .68rem; margin: .1rem 0 .25rem; }
@@ -494,6 +494,10 @@ body.overlay-mode .fav-mini-remove { flex: 0 0 auto; width: 2rem; height: 2rem; 
 body.overlay-mode .empty { padding: 1.4rem .75rem; font-size: .86rem; }
 body.overlay-mode .app-foot { margin-top: 1rem; padding-top: .55rem; font-size: .66rem; line-height: 1.45; }
 body.overlay-mode .app-foot br { display: block; content: ""; margin-top: .2rem; }
+body.overlay-mode #overlayDetailBtn { display: inline-flex; align-items: center; justify-content: center; }
+body.overlay-mode:not(.overlay-detail) .ov-hide-compact { display: none !important; }
+body.overlay-mode.overlay-detail .card { padding: .5rem .55rem; }
+body.overlay-mode.overlay-detail .chip { padding: .22rem .4rem; min-height: 1.7rem; font-size: .7rem; }
 
 /* ---------- Sheet detail item ---------- */
 .overlay {
